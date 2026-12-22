@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,tikz}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonnegative k-sums when n is close to 2k or 3k},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+
+\title[Nonnegative $k$-sums when $n$ is close to $2k$ or $3k$]{Nonnegative $k$-sums when $n$ is close to $2k$ or $3k$}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 05D05; Secondary 05C65, 05C72, 60C05}
+\keywords{Manickam--Mikl\'os--Singhi conjecture, nonnegative sums, perfect fractional matching}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Let $x_1,\dots,x_n$ be real numbers with nonnegative sum. How few of the sums of $k$ of them can be nonnegative? For $n\ge4k$ the answer is $\binom{n-1}{k-1}$, the number of $k$-sets that contain a fixed element. This was conjectured by Manickam, Mikl\'os and Singhi and proved recently. We determine the minimum for large $k$ if $n$ is slightly larger or smaller than $2k$ or $3k$,
+together with all cases of equality. There the answer is not given by one element, but by a pair or a triple. For example, if $n$ is slightly larger than $3k$, then the minimum is $\binom{n-3}k$, and it is attained only if the nonnegative $k$-sums are those that avoid a fixed triple. Equivalently, we find the largest $k$-uniform hypergraphs without a perfect fractional matching in these ranges.
+These are cases of a conjecture of Ahlswede and Khachatrian. These results have been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For $1\le k<n$ let $A(n,k)$ be the least number of nonnegative $k$-sums among $n$ real numbers with nonnegative sum. That is, we count the $k$-element subsets $S$ of $[n]$ with
+\[
+ x(S):=\sum_{i\in S}x_i\ge0,
+\]
+and minimise over all $x\in\R^n$ with $x([n])\ge0$. If $x_1=n-1$ and all other $x_i$ are $-1$, then these are the sets that contain $1$. So $A(n,k)\le\binom{n-1}{k-1}$. Manickam, Mikl\'os and Singhi~\cite{MM,MS} conjectured that equality holds for all $n\ge4k$. Three proofs appeared in the last weeks, by Fan and Chen~\cite{FC}, by Iarovikova, Kupavskii and Tian~\cite{IKT}, and by Wen and Lv~\cite{WL}, who also showed that $4$ can be replaced
+by a smaller constant if $k$ is large.
+
+Equality does not hold for all $n$. Give three elements the value $-1$ and all others the value $3/(n-3)$. If $n>3k$, then every $k$-set that meets the triple has a negative sum, and only the $\binom{n-3}k$ others are nonnegative. This is fewer than $\binom{n-1}{k-1}$ as long as $n/k$ is less than about $3.1479$, the root of $(1-\frac1r)^3=\frac1r$. We show that just above $3k$ this example is optimal, and we find the optimal examples just below $3k$ and on both sides of $2k$. For a set $T\subseteq[n]$ and $a\ge0$ we write
+\[
+ \F_a(T)=\{S\subseteq[n]:|S|=k,\ |S\cap T|\ge a\},\qquad \overline{\F}_1(T)=\{S\subseteq[n]:|S|=k,\ S\cap T=\varnothing\}.
+\]
+
+\begin{theorem}\label{thm:main}
+There are $\eta>0$ and $k_0$ such that the following holds for all $k\ge k_0$.
+\begin{enumerate}
+\item If $2k<n\le(2+\eta)k$, then $A(n,k)=\binom{n-2}k$, with equality only for $\overline{\F}_1(T)$, $|T|=2$.
+\item If $(2-\eta)k\le n<2k$, then $A(n,k)=\binom{n-2}{k-2}$, with equality only for $\F_2(T)$, $|T|=2$.
+\item If $3k<n\le(3+\eta)k$, then $A(n,k)=\binom{n-3}k$, with equality only for $\overline{\F}_1(T)$, $|T|=3$.
+\item If $(3-\eta)k\le n<3k$, then $A(n,k)=3\binom{n-3}{k-2}+\binom{n-3}{k-3}$, with equality only for $\F_2(T)$, $|T|=3$.
+\end{enumerate}
+Here ``equality only for'' means that if $x([n])\ge0$ and exactly $A(n,k)$ of the $k$-sums of $x$ are nonnegative, then these $k$-sets form a family of the given kind. All families of these kinds occur.
+\end{theorem}
+
+If $k$ divides $n$, then $A(n,k)=\binom{n-1}{k-1}$ by a classical argument of Bier and Manickam~\cite{BM}. So $A(n,k)/\binom nk$ jumps at $2k$ and $3k$. It is $\frac12$ at $n=2k$ and close to $\frac14$ on both sides. At $n=3k$ it is $\frac13$, just above it is close to $\frac8{27}$, and just below close to $\frac7{27}$. The numbers $\eta$ and $k_0$ come from a compactness argument, and our proof gives no explicit values.
+Figure~\ref{fig:curve} shows the expected picture for other ratios.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=5.6cm,y=30cm,declare function={p(\x)=1/\x;q(\x)=1-1/\x;}]
+ \draw[->] (1.87,.235)--(4.16,.235) node[right] {$n/k$};
+ \draw[->] (1.87,.235)--(1.87,.366);
+ \foreach \t in {2,2.5,3,3.5,4} \draw (\t,.235)--++(0,-.0025) node[below,font=\footnotesize] {$\t$};
+ \foreach \y/\l in {.25/\frac14,.2963/\frac8{27},.3333/\frac13} \draw (1.87,\y)--++(-.012,0) node[left,font=\footnotesize] {$\l$};
+ \begin{scope}[gray,line width=.7pt,samples=40]
+  \draw plot[domain=1.9:2] (\x,{p(\x)^2});
+  \draw plot[domain=2:2.4125] (\x,{q(\x)^2});
+  \draw plot[domain=2.4125:2.5] (\x,{10*p(\x)^3*q(\x)^2+5*p(\x)^4*q(\x)+p(\x)^5});
+  \draw plot[domain=2.5:2.53] (\x,{q(\x)^5+5*p(\x)*q(\x)^4});
+  \draw plot[domain=2.53:3] (\x,{3*p(\x)^2*q(\x)+p(\x)^3});
+  \draw plot[domain=3:3.1479] (\x,{q(\x)^3});
+  \draw plot[domain=3.1479:4.1] (\x,{p(\x)});
+  \draw[densely dotted] plot[domain=2.85:3.1479] (\x,{p(\x)});
+ \end{scope}
+ \begin{scope}[line width=2pt]
+  \draw plot[domain=1.955:2] (\x,{p(\x)^2});
+  \draw plot[domain=2:2.045] (\x,{q(\x)^2});
+  \draw plot[domain=2.955:3] (\x,{3*p(\x)^2*q(\x)+p(\x)^3});
+  \draw plot[domain=3:3.045] (\x,{q(\x)^3});
+  \draw plot[domain=3.96:4.1] (\x,{p(\x)});
+ \end{scope}
+ \fill (3,.3333) circle[radius=1.6pt];
+ \fill[gray] (2.5,.352) circle[radius=1.2pt];
+ \node[font=\footnotesize,anchor=west] at (2.05,.2515) {avoid a pair};
+ \node[font=\footnotesize,anchor=north east] at (2.985,.2585) {two of a triple};
+ \node[font=\footnotesize,anchor=west] at (3.16,.3215) {one element};
+ \draw[thin] (3.03,.3035)--(3.09,.352) node[above,font=\footnotesize] {avoid a triple};
+\end{tikzpicture}
+\caption{The limit of $A(n,k)/\binom nk$ as a function of $n/k$, as conjectured in~\cite{AK,Csoka}. It is proved on the thick parts and at the integers. The widths of the thick parts next to $2$ and $3$ are symbolic, since we have no explicit $\eta$. The dotted line continues the curve for one element. The values at $2$ and $3$ are $\frac12$ and $\frac13$. At $\frac52$ the conjectured value is $\frac{44}{125}$, the gray point. The ratios $r$ and $r/(r-1)$ have the same limit.}
+\label{fig:curve}
+\end{figure}
+
+\subsection*{Fractional matchings}
+A \emph{perfect fractional matching} of a family $\F$ of $k$-subsets of $[n]$ assigns to every $S\in\F$ a weight $w(S)\ge0$ such that for every $i\in[n]$ the weights of the sets that contain $i$ add up to~$1$. Ruci\'nski observed that the largest families without a perfect fractional matching are the complements of the families of nonnegative $k$-sums in extremal examples, see~\cite{AHS}. We give the short proof in Section~\ref{sec:matching}. So Theorem~\ref{thm:main} can also be stated as follows.
+
+\begin{corollary}\label{cor:matching}
+Let $n$ and $k$ be as in one of the four cases of Theorem~\ref{thm:main}. Then the largest number of $k$-subsets of $[n]$ without a perfect fractional matching is $\binom nk-A(n,k)$. The only families of this size consist of
+\begin{enumerate}
+\item all $k$-sets that meet a fixed pair, if $n$ is just above $2k$,
+\item all $k$-sets with at most one element in a fixed pair, if $n$ is just below $2k$,
+\item all $k$-sets that meet a fixed triple, if $n$ is just above $3k$,
+\item all $k$-sets with at most one element in a fixed triple, if $n$ is just below $3k$.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{What was known}
+The problem has been studied under several names, and the answers in Theorem~\ref{thm:main} were expected. Hartke and Stolee~\cite{HS} determined $A(n,k)$ for $k\le7$ by computer. They found that $\binom{n-3}k$ is the minimum for $3k<n<f(k)$, where $f(k)$ is the point from which on $\binom{n-1}{k-1}$ is right, and that for all smaller $n$ that are not multiples of $k$ there are optimal examples with only two different values. This led them to conjecture
+\[
+ \lim_{k\to\infty}\frac{f(k)}k=3.147899\dots ,
+\]
+the number mentioned above. Part (c) of our theorem confirms for all large $k$ what they saw next to $3k$. It does not determine the point where the triple stops being optimal, and their conjecture remains open.
+
+For general $k$, Ahlswede and Khachatrian~\cite{AK} conjectured the largest size of a family without a perfect fractional matching for all $n$ and $k$, in the language of cone independence. We quote the conjecture from~\cite{WL}. It says that some family $\{S:|S\cap[n_j]|\ge j\}$ with $1\le j\le k$ and $n_j=\ceil{nj/k}-1$ is optimal. The families in Corollary~\ref{cor:matching} are of this kind, with $j=1$ in (a) and (c) and with $j=k-1$ in (b) and (d). None of these families
+has a perfect fractional matching. So Theorem~\ref{thm:main} proves the conjecture for the $n$ and $k$ considered there. The values in (a) and (c) agree with a formula that Manickam and Mikl\'os~\cite{MM} proposed in 1987, as quoted in~\cite{MO}. Equivalent conjectures on accumulation games and on distributed storage are due to Kikuta and Ruckle~\cite{KR} and to Leong, Dimakis and Ho~\cite{LDH}, and Aydinian and Blinovsky~\cite{AB} conjectured that two different values always suffice. We know \cite{AK,KR,LDH} only through
+\cite{WL,Jandhyala,Pelekis}, \cite{MM} only through~\cite{MO}, and \cite{AB} only through~\cite{Blinovsky,FC}. Blinovsky~\cite{Blinovsky} announced a proof of the conjecture of Ahlswede and Khachatrian up to finitely many cases. Our proofs do not use it.
+
+Next to $2k$ the count was known in the two closest cases. For $n=2k+1$ it is due to Alpern, Fokkink and Kikuta~\cite{AFK}, as quoted by Pelekis~\cite[Lemma~2.2.7]{Pelekis}, and the case $n=2k-1$ is equivalent to it by complements, see Section~\ref{sec:reductions} and also~\cite[Theorem~2.1.5]{Pelekis}. For $n=2k+1$ the proof is short. Let $x([n])=0$ and let $x_i$ be the smallest number. Two disjoint negative $k$-sets without $i$ would add up to $-x_i\ge0$. So the negative $k$-sets without $i$ intersect, and the theorem of Erd\H{o}s, Ko and Rado bounds their number. The limit $\frac14$ for $n/k\to2$ from above follows from~\cite[Theorem~5]{IKT}. For bounded $n-3k\ge2$ one can finish the proof of (c) in a similar way with a theorem of Bence-Muk~\cite{BenceMuk} on families without three disjoint sets, applied to the other $n-1$ elements after one of the triple is removed. We know of no earlier proof of the cases of equality in Theorem~\ref{thm:main}, of (a) and (b) for other $n$, or of (c) and (d) for any $n$ and large $k$.
+
+The limit problem that we use was introduced by Cs\'oka~\cite{Csoka}, together with a conjecture about its solutions for all ratios $n/k$. The curve in Figure~\ref{fig:curve} is the one in that paper. Our colouring argument in Section~\ref{sec:three} is related to the way in which Milojevi\'c and Sudakov~\cite{MSu} connect the problem with sums of independent random variables. For such sums with positive weights Liu~\cite{Liu} recently proved a sharp bound.
+
+\subsection*{The proof}
+We may assume that $x([n])=0$ and $\sum x_i^2=1$. If the theorem fails, there are counterexamples in which $n/k$ tends to $2$ or $3$. We pass to a limit. The sum over a random $k$-set then becomes a sum $X=\sum a_i(B_i-p)$ of independent centred Bernoulli variables, possibly with a normal part, and the probability that $X$ is strictly positive is at most the value in Figure~\ref{fig:curve}. We show that this is only possible if $X$ has very few terms. The main case is
+that two or three of the $x_i$ are close to the same number $c\ne0$ and all others are negligible, as in the examples.
+
+It remains to pass from the limit to the exact count, and here is the idea of the paper. Let $T$ be the triple, let $n>3k$ and $c<0$. We expect that $k$-sets that avoid $T$ win, that is, have a nonnegative sum. Suppose that such a set $S$ loses. Then the complement of $S$ has a positive sum, and the elements outside $S\cup T$ have a sum larger than about $3|c|$. A random half of them has a sum of about $\frac32|c|$ or more. So it wins together with any element of $T$. Thus \emph{every unexpected loss forces unexpected wins}, and
+a count of the sets involved shows that there are more wins than losses. The same mechanism works in all four cases.
+
+\section{Reductions}\label{sec:reductions}
+
+\emph{The examples.} For (a) and (c) let $|T|=h\in\{2,3\}$ and $n>hk$. Give the elements of $T$ the value $-1$ and all others the value $h/(n-h)$. The sum over a $k$-set that meets $T$ is at most $-1+(k-1)h/(n-h)<0$, and a $k$-set that avoids $T$ has a positive sum. For (d) give the elements of a triple $T$ the value $1$ and all others the value $-3/(n-3)$. A $k$-set with $j$ elements in $T$ has the sum $(jn-3k)/(n-3)$. If $\frac32k\le n<3k$, this is nonnegative exactly for $j\ge2$.
+
+\emph{Sum zero.} Let $x([n])\ge0$, and subtract from all $x_i$ their average. The new numbers have sum zero, and their nonnegative $k$-sums were nonnegative before. So it suffices to prove the lower bounds for $x([n])=0$. If the bound holds and the original $x$ attains it, then both families of $k$-sets are the same. So it also suffices to determine the cases of equality for $x([n])=0$.
+
+\emph{Complements.} If $x([n])=0$, then $x(S)\ge0$ if and only if $-x$ has a nonnegative sum over $[n]\setminus S$. So $A(n,k)=A(n,n-k)$, and taking complements exchanges the extremal families. For $n<2k$ and $k'=n-k$ we have $n>2k'$, and $n/k'\to2$ if $n/k\to2$. The complements of the $k'$-sets that avoid a pair are the $k$-sets that contain it. So (a) implies (b), after a change of $\eta$ and $k_0$. In the same way (c) and (d) give the exact minimum for $n$ close to $\frac32k$.
+
+\section{Limits of random sums}\label{sec:limits}
+
+Let $B_1,B_2,\dots$ be independent random variables with $\Pr(B_i=1)=p$ and $\Pr(B_i=0)=1-p$, and let $G$ be a standard normal variable that is independent of them.
+
+\begin{lemma}\label{lem:limit}
+Consider a sequence of pairs $(n,k)$ with $n\to\infty$ and $k/n\to p\in(0,1)$, and for each of them numbers $x_1,\dots,x_n$ with $\sum x_i=0$, $\sum x_i^2=1$ and $|x_1|\ge|x_2|\ge\cdots$. After passing to a subsequence we have $x_i\to a_i$ for every fixed $i$. Then $\sum a_i^2\le1$, and for a uniformly random $k$-set $S$ the sums $x(S)$ converge in distribution to
+\begin{equation}\label{eq:X}
+ X=\sum_{i\ge1}a_i(B_i-p)+\Bigl(p(1-p)\bigl(1-\textstyle\sum a_i^2\bigr)\Bigr)^{1/2}G .
+\end{equation}
+\end{lemma}
+
+The proof uses a coupling of H\'ajek~\cite{Hajek}. Cs\'oka~\cite{Csoka} obtained the same limits in another way.
+
+\begin{proof}
+Put the elements of $[n]$ in a random order, and let $K$ be an independent binomial variable with parameters $n$ and $p_n=k/n$. Let $S$ consist of the first $k$ elements and $S'$ of the first $K$. Then $S$ is a uniformly random $k$-set, and $S'$ contains every element independently with probability~$p_n$. The sum over a random set of $d$ elements has variance $\frac{d(n-d)}{n(n-1)}\le\frac d{n-1}$. Hence $\E(x(S)-x(S'))^2\le\E|K-k|/(n-1)\to0$, and we may replace $S$ by $S'$. We have
+$x(S')=\sum x_i(\xi_i-p_n)$ with independent indicators $\xi_i$ of probability $p_n$.
+
+For fixed $m$ the first $m$ terms converge to the first $m$ terms of $\sum a_i(B_i-p)$, and $\sum_{i\le m}(x_i-a_i)^2\to0$. This remains true if $m=m(n)$ tends to infinity slowly enough. The other terms are independent of these. They are at most $m^{-1/2}\to0$ in absolute value, and their total variance tends to $p(1-p)(1-\sum a_i^2)$. By the central limit theorem of Lindeberg, their sum converges to the normal part of~\eqref{eq:X}.
+\end{proof}
+
+We note some properties of $X$. First, $\E X=0$ and $X$ has variance $p(1-p)>0$. So $\Pr(X>0)>0$. Second, the set $(0,\infty)$ is open, and so
+\begin{equation}\label{eq:open}
+ \Pr(X>0)\le\liminf\Pr(x(S)>0).
+\end{equation}
+Third, if $X$ has a normal part, or if infinitely many $a_i$ are not zero, then $\Pr(X=t)=0$ for all $t$. This is clear in the first case. In the second case choose $r$ of the $a_i$ that have the same sign, and fix all other $B_i$. The subsets of these $r$ indices for which $X=t$ form an antichain. By averaging over maximal chains, the probability of an antichain is at most the largest probability $\binom rjp^j(1-p)^{r-j}$, and this tends to zero as $r\to\infty$.
+
+\begin{lemma}\label{lem:mean}
+Let $0<p<1$. Let $y_1,\dots,y_N$ be real numbers and let $R$ be a uniformly random $j$-subset of $[N]$. As $N\to\infty$ and $j/N\to p$, the probability that $y(R)\ge\E\,y(R)$ is at least $\delta_p-o(1)$, where $\delta_p>0$ depends only on $p$ and the $o(1)$ is uniform in $y$. For $p=\frac12$ we can take $\delta_p=\frac14$.
+\end{lemma}
+
+\begin{proof}
+Subtract the average from all $y_i$. If the result is not zero, normalise the sum of squares. If the first claim fails, then there is a sequence for which the probability tends to zero. By Lemma~\ref{lem:limit} and~\eqref{eq:open} a subsequence has a limit $X$ with $\Pr(X>0)=0$, which is impossible. For $p=\frac12$ the limits $X$ are symmetric. Moreover $\Pr(X=0)\le\frac12$. This is clear if $X$ has no atoms. Otherwise some $a_i$ is not zero, and if all $B_j$ with $j\ne i$ are fixed, then
+$X=0$ for at most one value of $B_i$. So $\Pr(X>0)=\frac12\Pr(X\ne0)\ge\frac14$ for all limits, and the claim follows in the same way.
+\end{proof}
+
+\section{A loss forces wins}\label{sec:loss}
+
+We say that a $k$-set $S$ \emph{wins} if $x(S)\ge0$, and that it \emph{loses} otherwise. In this section we consider a sequence as in Lemma~\ref{lem:limit}, and a set $H\subset[n]$ of $h$ elements such that
+\[
+ x_i\to c\ne0\ \text{ for }i\in H\qquad\text{and}\qquad\sum_{i\notin H}x_i^2\to0 .
+\]
+Let $R=[n]\setminus H$. For $A\subseteq H$ we divide the $k$-sets $S$ with $S\cap H=A$ into winning and losing ones. Let $w_A$ and $u_A=1-w_A$ be the proportions of these.
+
+\begin{lemma}\label{lem:loss}
+Let $p<\frac12$, or let $n>2k$ and $h\le2$, and put $\tau=p/(1-p)$. If $A,B\subseteq H$ are sets with $B\ne\varnothing$ and
+\[
+ c\,\bigl(|B|-\tau\,|H\setminus A|\bigr)>0,
+\]
+then $w_B\ge(1-o(1))u_A$.
+\end{lemma}
+
+\begin{proof}
+Choose a uniformly random set $S\subseteq R$ of $k-|A|$ elements, and then a uniformly random set $T\subseteq R\setminus S$ of $k-|B|$ elements. This is possible since $|R\setminus S|=n-k-h+|A|\ge k-|B|$ for large $n$ if $p<\frac12$, and for $n>2k$ and $h\le2$ because $|B|\ge1$. Suppose that $A\cup S$ loses. As $x([n])=0$, we have
+\[
+ x(R\setminus S)=-x(H\setminus A)-x(A\cup S)>-x(H\setminus A)\longrightarrow-c\,|H\setminus A| .
+\]
+The set $T$ contains a proportion of $R\setminus S$ that tends to $\tau$. So for given $S$ the expectation of $x(B\cup T)$ is at least $c|B|-\tau c|H\setminus A|-o(1)$, and this is bounded below by a positive constant. The variance is at most $\sum_{i\in R}x_i^2\to0$. By Chebyshev's inequality $B\cup T$ wins with conditional probability $1-o(1)$, uniformly in $S$. But $T$ itself is a uniformly random $(k-|B|)$-subset of $R$. So $w_B\ge(1-o(1))\Pr(A\cup S\text{ loses})=(1-o(1))u_A$.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Suppose that in the situation above one of the following holds for all $(n,k)$ in the sequence.
+\begin{enumerate}
+\item $h\in\{2,3\}$, $n>hk$, $p=\frac1h$, $c<0$, and at most $\binom{n-h}k$ of the $k$-sets win.
+\item $h=3$, $n<3k$, $p=\frac13$, $c>0$, and at most $3\binom{n-3}{k-2}+\binom{n-3}{k-3}$ of the $k$-sets win.
+\end{enumerate}
+Then for all large $n$ the winning $k$-sets are exactly those that avoid $H$ in \textup{(a)}, and exactly those with at least two elements in $H$ in \textup{(b)}.
+\end{proposition}
+
+\begin{proof}
+Let $\F$ be the family that should win. The assumption says that at most $|\F|$ of the $k$-sets win. So at least as many $k$-sets in $\F$ lose as $k$-sets outside $\F$ win. We show that no set in $\F$ loses if $n$ is large. Then no set outside $\F$ wins, and we are done.
+
+(a) Let $u=u_\varnothing$ be the proportion of losing sets among those that avoid $H$. We use Lemma~\ref{lem:loss} with $A=\varnothing$ and $B=\{i\}$ for all $i\in H$. Here $\tau=\frac1{h-1}$, and $1-\tau h=-\frac1{h-1}$ is negative like~$c$. So $w_{\{i\}}\ge(1-o(1))u$ for the $h$ elements $i$ of $H$, and the assumption gives
+\[
+ h(1-o(1))\,u\binom{n-h}{k-1}\le u\binom{n-h}k .
+\]
+The quotient of the two binomial coefficients is $\frac k{n-h-k+1}\to\frac1{h-1}$. As $\frac h{h-1}>1$, we get $u=0$ for large $n$.
+
+(b) Here $\tau=\frac12$ and $c>0$. Let $u_i=u_{H\setminus\{i\}}$. We use Lemma~\ref{lem:loss} with $B=\{i\}$, once with $A=H\setminus\{i\}$, where $1-\tau>0$, and once with $A=H$. So
+\[
+ w_{\{i\}}\ge(1-o(1))\max\{u_i,u_H\}\ge(1-o(1))\bigl(\tfrac34u_i+\tfrac14u_H\bigr)\qquad\text{for all }i\in H.
+\]
+Divide the numbers of sets by $\binom{n-3}{k-2}$. Since $\binom{n-3}{k-1}/\binom{n-3}{k-2}\to2$ and $\binom{n-3}{k-3}/\binom{n-3}{k-2}\to\frac12$, the assumption gives
+\[
+ (2-o(1))\sum_{i\in H}\bigl(\tfrac34u_i+\tfrac14u_H\bigr)\le\sum_{i\in H}u_i+\bigl(\tfrac12+o(1)\bigr)u_H .
+\]
+The left side is $(\frac32-o(1))\bigl(\sum u_i+u_H\bigr)$. So all $u_i$ and $u_H$ are zero for large $n$.
+\end{proof}
+
+\section{Two blocks}\label{sec:two}
+
+We prove Theorem~\ref{thm:main}(a). If it fails for all $\eta$ and $k_0$, then there is a sequence of pairs $(n,k)$ with $n>2k$, $k\to\infty$ and $n/k\to2$, and for each of them numbers $x_1,\dots,x_n$ with sum zero, such that at most $\binom{n-2}k$ of the $k$-sets win, but the winning sets are not the $k$-sets that avoid some pair. Not all $x_i$ are zero, since otherwise all sets win. So we may assume $\sum x_i^2=1$ and pass to a subsequence as in Lemma~\ref{lem:limit}, with $p=\frac12$. As $\binom{n-2}k/\binom nk\to\frac14$,
+\eqref{eq:open} gives $\Pr(X>0)\le\frac14$.
+
+Now $X$ is symmetric, and so $\Pr(X=0)\ge\frac12$. In particular $X$ has an atom. So there is no normal part, and only finitely many $a_i$ are not zero. If there are at least three of them, fix all $B_i$ except those of three. After exchanging $0$ and $1$ for some of these $B_i$, their coefficients are positive, and the events with $X=0$ correspond to an antichain of subsets of a three-element set. Such an antichain has at most three elements. So $\Pr(X=0)\le\frac38$, a contradiction. One
+non-zero coefficient gives $\Pr(X=0)=0$. So there are exactly two, and $\Pr(X=0)\ge\frac12$ implies $|a_1|=|a_2|$. Let $c=|a_1|>0$, and $H=\{1,2\}$. Since $X$ has no normal part, $\sum_{i>2}x_i^2\to0$.
+
+If $a_1=a_2=-c$, then Proposition~\ref{prop:count}(a) with $h=2$ contradicts the choice of the sequence. We exclude the other two cases. Each of the four sets $A\subseteq H$ is the intersection of $H$ with a random $k$-set with probability $\frac14+o(1)$. For given $A$, the sum of a random $k$-set has expectation
+\begin{equation}\label{eq:pattern}
+ x(A)-\frac{k-|A|}{n-2}\,x(H),
+\end{equation}
+because the sum of the elements outside $H$ is $-x(H)$, and its variance tends to zero. So $A$ contributes $\frac14-o(1)$ to the proportion of winning sets if the limit of~\eqref{eq:pattern} is positive. If~\eqref{eq:pattern} is nonnegative, then the contribution is at least $\frac1{16}-o(1)$ by Lemma~\ref{lem:mean}. Hence it cannot happen that~\eqref{eq:pattern} has a positive limit for one $A$ and is nonnegative for another, since the proportion of winning sets is at most $\frac14+o(1)$.
+
+If $a_1=a_2=c$, then the limit is $c>0$ for $A=H$. Let $x_1\ge x_2>0$, by symmetry. Since $\frac{k-1}{n-2}<\frac12$, \eqref{eq:pattern} is positive for $A=\{1\}$, a contradiction.
+
+If $a_1=c$ and $a_2=-c$, then the limit is $c>0$ for $A=\{1\}$. If $x(H)\le0$, then \eqref{eq:pattern} is nonnegative for $A=\varnothing$, and if $x(H)\ge0$, then for $A=H$. This is a contradiction again, and Theorem~\ref{thm:main}(a) is proved.\qed
+
+\section{Three blocks}\label{sec:three}
+
+\subsection*{Which limits are possible?} In this subsection $p=\frac13$, and $X$ is any random variable as in~\eqref{eq:X} with $\sum a_i^2\le1$.
+
+\begin{lemma}\label{lem:three}
+Suppose that $\Pr(X>0)\le\frac8{27}$. Then $X$ has no normal part and only finitely many $a_i$ are not zero. Up to their order and a positive factor these are
+\begin{enumerate}
+\item $1,-1$, or $1,1,1$, or $-1,-1,-1$, or
+\item three non-zero numbers with sum zero, or $1,1,-1,-1$.
+\end{enumerate}
+In case \textup{(b)} we have $\Pr(X>0)\ge\frac8{27}$.
+\end{lemma}
+
+\begin{proof}
+Colour every index $i$ with one of three colours, uniformly and independently. For $j=1,2,3$ let $X_j=\sum a_i(\mathbf 1[i\text{ has colour }j]-\frac13)$. If $X$ has a normal part, add to $X_1,X_2,X_3$ jointly normal variables with sum zero and the right variance. Then every $X_j$ is distributed like $X$, and $X_1+X_2+X_3=0$. Unless all three are zero, at least one is positive. So
+\begin{equation}\label{eq:tie}
+ t:=\Pr(X_1=X_2=X_3=0)\ge1-3\Pr(X>0)\ge\tfrac19 .
+\end{equation}
+In particular, $X$ has an atom. So it has no normal part, and only finitely many $a_i$ are not zero. We assume that these are $a_1,\dots,a_m$. Let $s=\frac13\sum a_i$. The event in~\eqref{eq:tie} is a \emph{tie}: the $a_i$ of each colour have the sum~$s$.
+
+\emph{Counting collisions.} For a set $I$ of $r$ indices let $N_I(v)$ be the number of colourings of $I$ in which the three colour sums form the vector $v\in\R^3$, and let $C(I)=\sum_vN_I(v)^2$. If $I$ and $J$ are disjoint and the colours of all other indices are fixed, then the vectors of $I$ and $J$ must add up to a given vector in a tie. By the inequality of Cauchy and Schwarz,
+\begin{equation}\label{eq:cs}
+ t\le\frac{\sqrt{C(I)\,C(J)}}{3^{|I|+|J|}} .
+\end{equation}
+The number $C(I)$ counts pairs of colourings of $I$ with the same colour sums. For such a pair let $v_i=e_{\text{first colour of }i}-e_{\text{second colour of }i}$. This is zero for three pairs of colours. The other six pairs of colours give six vectors of the same length in a plane, which point to the corners of a regular hexagon. So $C(I)$ is the number of solutions of $\sum_{i\in I}a_iv_i=0$, where solutions with $r'$ zeros among the $v_i$ are counted $3^{r'}$ times. It depends only on the absolute values $|a_i|$.
+\begin{itemize}
+\item If $|I|=2$ and $|a_1|\ne|a_2|$, then only $v_1=v_2=0$ is possible, and $C(I)=9$.
+\item Let $|I|=3$. The solution $v=0$ counts $27$. Each pair of equal absolute values gives $3\cdot6=18$ solutions in which one $v_i$ is zero. If no $v_i$ is zero, then the three vectors $a_iv_i$ form a closed triangle whose sides have directions of the hexagon. It is equilateral or degenerate. The former requires three equal absolute values and occurs $12$ times. The latter requires that one absolute value is the sum of the other two and occurs $6$ times. So $C(I)=27+54+12=93$ if all absolute values are equal. Otherwise
+$C(I)\le27+18+6=51$.
+\item If $|I|=4$, then $C(I)\le639$. To see this, write $C(I)$ as the mean value of $\prod_{i\in I}\varphi(a_iu)$ over all $u$ in the plane of the hexagon, where $\varphi(u)=|\sum_{j=1}^3e^{\mathrm i\langle e_j,u\rangle}|^2\ge0$. By H\"older's inequality this is at most the value for four equal absolute values, which is the sum of the squares of the multinomial coefficients $\binom4{i,j,l}$. This is $3\cdot1+6\cdot16+3\cdot36+3\cdot144=639$.
+\end{itemize}
+
+\emph{At least four coefficients.} If $m\ge8$, then $t\le639/3^8=71/729<\frac19$ by~\eqref{eq:cs}, a contradiction. If $m\in\{6,7\}$ and not all $|a_i|$ are equal, choose $I$ and $J$ of size three such that $I$ contains two different absolute values. Then $t\le\sqrt{51\cdot93}/3^6<\frac19$. If $m=5$ and no four $|a_i|$ are equal, we can choose $I$ of size two and $J$ of size three such that both contain two different absolute values. Then $t\le\sqrt{9\cdot51}/3^5<\frac19$.
+
+If $m=4$ and no three $|a_i|$ are equal, we can choose $I$ and $J$ of size two such that both contain two different absolute values. Then $t\le\sqrt{9\cdot9}/3^4=\frac19$, and we must have equality. So each of the nine colourings of $I=\{1,2\}$ can be completed to a tie, and the nine vectors of $J=\{3,4\}$ are $(s,s,s)$ minus those of~$I$. In the first coordinate the vectors of $I$ have the entry $0$ four times, $a_1$ and $a_2$ twice each, and $a_1+a_2$ once.
+The same holds for $J$ with $a_3$ and $a_4$. Comparing the most frequent entries we get $s=0$, and then $\{a_3,a_4\}=\{-a_1,-a_2\}$. So $X$ is symmetric. It is zero only if $B_1$ and $B_2$ agree with their partners, since $|a_1|\ne|a_2|$. Hence $\Pr(X>0)=\frac12(1-(\frac59)^2)=\frac{28}{81}>\frac8{27}$, a contradiction.
+
+We are left with the case that $m\in\{4,5\}$ and all but one $|a_i|$ are equal, and the case that $m\le7$ and all are equal. Let the equal absolute values be~$1$. Suppose first that $m\in\{4,5\}$ and that the last coefficient is $e$ with $|e|\ne1$. We may assume $e>0$, since $t$ does not change if all signs are changed. There is a tie. So $e$ is the difference of two sums of coefficients $\pm1$. It is an integer with $2\le e\le m-1$, and $s$ is an integer. Let $l$ be the number of coefficients $1$. The possible cases with integer $s$ and their
+numbers of ties are
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|cc|cccc}
+ m&\multicolumn{2}{c|}{4}&\multicolumn{4}{c}{5}\\
+ (l,e)&(2,2)&(0,3),\,(3,3)&(1,2)&(4,2)&(2,3)&(0,4),\,(3,4)\\\hline
+ \text{ties}&6&3,\ 0&21&18&6&3,\ 0
+\end{array}
+\]
+This is less than $3^m/9$, which is $9$ and $27$, a contradiction.
+
+So all $a_i$ are $1$ or $-1$. Let $l$ be the number of $i$ with $a_i=1$. As $s=(2l-m)/3$ is an integer, only the following cases remain. The last row contains $3^m\Pr(X>0)$.
+\[
+\renewcommand{\arraystretch}{1.15}
+\begin{array}{c|c|cc|ccc|cc}
+ m&4&\multicolumn{2}{c|}{5}&\multicolumn{3}{c|}{6}&\multicolumn{2}{c}{7}\\
+ l&2&1&4&0&3&6&2&5\\\hline
+ \text{ties}&15&36&36&90&93&90&240&240\\
+ 3^m/9&9&27&27&81&81&81&243&243\\\hline
+ 3^m\Pr(X>0)&24&80&75&256&242&233&&\\
+ 3^m\cdot8/27&24&72&72&216&216&216&&
+\end{array}
+\]
+For $m=7$ there are too few ties. For $m=5$ and $m=6$ the probability $\Pr(X>0)$ is too large. So only $1,1,-1,-1$ remains, with $\Pr(X>0)=\frac8{27}$.
+
+\emph{At most three coefficients.} For $m=1$ there is no tie, and for $m=2$ there is one only if $a_1+a_2=0$. If $m=3$, then a tie has one coefficient of each colour, and then all are equal, or some colour does not occur. In this case $s=0$, and the three numbers have sum zero. If one of them is positive, then $X>0$ if and only if it is selected and not both others are. This has probability $\frac13\cdot\frac89=\frac8{27}$. If two are positive, then $X>0$ if and only if the negative one is not selected and at least one of the others is. This has probability
+$\frac23\cdot\frac59=\frac{10}{27}$.
+\end{proof}
+
+\subsection*{Conclusion of the proof}
+We prove (c) and (d) of Theorem~\ref{thm:main} together. If one of them fails, then as in Section~\ref{sec:two} there is a sequence of counterexamples with $k\to\infty$ and $n/k\to3$, with $x([n])=0$ and $\sum x_i^2=1$. Either $n>3k$ for all of them, or $n<3k$ for all of them. The proportion of winning sets is at most $\frac8{27}+o(1)$ in the first case and at most
+\[
+ \Bigl(3\tbinom{n-3}{k-2}+\tbinom{n-3}{k-3}\Bigr)\Big/\tbinom nk+o(1)=3\cdot\tfrac19\cdot\tfrac23+\tfrac1{27}+o(1)=\tfrac7{27}+o(1)
+\]
+in the second. After passing to a subsequence, $\Pr(X>0)$ satisfies the same bounds without $o(1)$ by~\eqref{eq:open}, and Lemma~\ref{lem:three} applies. Let $H$ be the set of the $m$ indices with $a_i\ne0$. Since $X$ has no normal part, $\sum_{i\notin H}x_i^2\to0$.
+
+As in Section~\ref{sec:two}, a random $k$-set meets $H$ in a given set $A$ with probability $3^{-|A|}(\frac23)^{m-|A|}+o(1)$, and then its sum has the expectation
+\begin{equation}\label{eq:pattern3}
+ x(A)-\frac{k-|A|}{n-m}\,x(H)
+\end{equation}
+and a variance that tends to zero. The sets $A$ for which \eqref{eq:pattern3} has a positive limit contribute $\Pr(X>0)-o(1)$ to the proportion of winning sets. If \eqref{eq:pattern3} is nonnegative for another set $A$, then this set contributes at least a positive constant by Lemma~\ref{lem:mean}.
+
+\emph{Case \textup{(b)} of Lemma~\textup{\ref{lem:three}}.} The limit of $x(H)$ is zero. So \eqref{eq:pattern3} tends to zero for $A=\varnothing$ and for $A=H$, and it is nonnegative for one of them, depending on the sign of $x(H)$. So the proportion of winning sets exceeds $\frac8{27}$ by a positive constant, a contradiction.
+
+\emph{Coefficients $c,-c$.} Let $w_A$ and $u_A$ be as in Section~\ref{sec:loss}. The set $A$ that consists of the element with coefficient $c$ contributes $\frac13\cdot\frac23=\frac29$. We claim that $w_\varnothing\ge(\frac14-o(1))u_H$. Choose a random $k$-set $S\supseteq H$ and then a random $k$-set $T\subseteq[n]\setminus S$. If $S$ loses, then $[n]\setminus S$ has a positive sum, and $T$ contains a proportion of it that tends to $\frac12$. So $T$ wins with conditional probability at least $\frac14-o(1)$ by Lemma~\ref{lem:mean}. As $T$ is uniformly distributed among
+the $k$-sets that avoid $H$, this proves the claim. The proportion of winning sets is thus at least
+\[
+ \tfrac29+\tfrac49w_\varnothing+\tfrac19w_H-o(1)\ge\tfrac29+\tfrac19u_H+\tfrac19(1-u_H)-o(1)=\tfrac13-o(1),
+\]
+a contradiction.
+
+\emph{Coefficients $c,c,c$ with $c>0$ and $n>3k$.} The sets $A$ with at least two elements contribute $\frac7{27}$. Let $H=\{1,2,3\}$ and $x_1\ge x_2\ge x_3>0$. We claim that $w_{\{2\}}\ge(\frac14-o(1))u_{\{1\}}$ and $w_{\{1\}}\ge(\frac14-o(1))u_{\{2\}}$. Let $\{i,j\}=\{1,2\}$. Choose a random $(k-1)$-set $S$ and then a random $(k-1)$-set $T$, disjoint from each other and from $H$. If $S\cup\{i\}$ loses, then the $n-k-2$ elements outside $S\cup H$ have a sum greater than $-x_j-x_3$, and since $n>3k$ we have
+$\frac{k-1}{n-k-2}<\frac12$. So the expected sum of $T\cup\{j\}$ is at least $x_j-\frac12(x_j+x_3)\ge0$, and the claim follows from Lemma~\ref{lem:mean}. Adding the two inequalities we get $w_{\{1\}}+w_{\{2\}}\ge\frac14(2-w_{\{1\}}-w_{\{2\}})-o(1)$, and so $w_{\{1\}}+w_{\{2\}}\ge\frac25-o(1)$. Each of $\{1\}$ and $\{2\}$ has probability $\frac4{27}$. So the proportion of winning sets is at least $\frac7{27}+\frac4{27}\cdot\frac25-o(1)$, which is more than $\frac8{27}$, a contradiction.
+
+\emph{Coefficients $-c,-c,-c$ with $c>0$ and $n<3k$.} Here $\Pr(X>0)=(\frac23)^3=\frac8{27}>\frac7{27}$, a contradiction.
+
+\emph{The remaining cases.} These are $-c,-c,-c$ for $n>3k$ and $c,c,c$ for $n<3k$. In both cases Proposition~\ref{prop:count} shows that for large $n$ the winning sets form a family of the kind described in the theorem, in contradiction to the choice of the sequence. This proves Theorem~\ref{thm:main}.\qed
+
+\section{Fractional matchings}\label{sec:matching}
+
+\begin{proof}[Proof of Corollary~\ref{cor:matching}]
+We show that a family $\F$ of $k$-subsets of $[n]$ has no perfect fractional matching if and only if there is $x\in\R^n$ with $x([n])=0$ and $x(S)<0$ for all $S\in\F$. Then the largest families without a perfect fractional matching are the families of all negative $k$-sums of those $x$ with sum zero that have the fewest nonnegative $k$-sums, and the corollary follows from Theorem~\ref{thm:main}.
+
+If $w$ is a perfect fractional matching and $x([n])=0$, then $\sum_{S\in\F}w(S)x(S)=\sum_ix_i=0$. Since $w$ is not zero, some $x(S)$ with $S\in\F$ is nonnegative. Conversely, suppose that there is no perfect fractional matching. In such a matching the sum of all weights would be $n/k$. So the vector $\frac kn\mathbf1$ is not in the convex hull of the indicator vectors of the sets in $\F$. Separate it strictly from the convex hull. This gives $y\in\R^n$ with $y(S)<\frac kny([n])$ for all $S\in\F$. Subtract from all $y_i$ their average.
+\end{proof}
+
+\section{Other ratios}\label{sec:other}
+
+The step from the limit to the exact count is not special to $2$ and $3$. For instance, the proof of Proposition~\ref{prop:count}(a) works for every fixed $h\ge2$. If $n/k$ tends to $h$ from above, $h$ of the $x_i$ are close to the same negative number and the others are negligible, then no more than the $\binom{n-h}k$ expected $k$-sets can win only if exactly these win. For $h\ge4$ there are better examples, and the statement is of no use. But it suggests that the exact answer can be found wherever the limit problem is solved and its solution has few terms.
+
+What we use about the ratios $2$ and $3$ is the classification of the limits. At $p=\frac12$ it is immediate, and at $p=\frac13$ it is Lemma~\ref{lem:three}. According to Figure~\ref{fig:curve}, the next case is $n/k$ close to $\frac52$. Just above it, the best example should consist of the $k$-sets with at most one element in a set of five, and just below it of those with at least three. We do not know how to prove this. The point near $3.1479$ is of a different kind, because there two examples compete.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:matching} have been checked in Lean~4~\cite{Lean} with the library mathlib~\cite{mathlib}. The source is distributed with this paper. The statements and all definitions behind them are in the files \texttt{Statement.lean} and \texttt{PairMatchingStatement.lean}, which contain no proofs. The theorems are
+\begin{center}
+\begin{tabular}{ll}
+Theorem~\ref{thm:main}(a), (b) & \texttt{aboveTwoTheorem}, \texttt{belowTwoTheorem}\\
+Theorem~\ref{thm:main}(c), (d) & \texttt{aboveThreeTheorem}, \texttt{belowThreeTheorem}\\
+Corollary~\ref{cor:matching}(a), (b) & \texttt{aboveTwoMatchingTheorem}, \texttt{belowTwoMatchingTheorem}\\
+Corollary~\ref{cor:matching}(c), (d) & \texttt{aboveThreeMatchingTheorem}, \texttt{belowThreeMatchingTheorem}
+\end{tabular}
+\end{center}
+In the two parts (b) the range is given in terms of $m=n-k$, as $2m<n\le(2+\eta)m$ for large $m$. This is equivalent to the range in this paper, after a change of $\eta$ and $k_0$. The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}), and no result from the literature is assumed.
+
+The formal proof reaches the point where only finitely many $x_i$ matter in another way, without Lemma~\ref{lem:limit}. Take two disjoint random $k$-sets, pair their elements at random, and exchange the two elements of each pair or not, by independent fair coins. The difference of the two sums becomes $\sum\pm d_i$ with random signs, where the $d_i$ are the differences within the pairs. Such a sum is rarely close to zero unless all but boundedly many $d_i$ are negligible. On the other hand, suppose that $n/k\to3$ and that no more $k$-sets win than in our examples. Then
+the two sets have almost the same sum with probability at least $\frac19-o(1)$, which is the counterpart of~\eqref{eq:tie}. So all but boundedly many $x_i$ are negligible.
+
+From there on the two proofs are similar. The formal classification also counts ties, but it leaves the last cases to a finite computation inside Lean. The counting at the end is that of Section~\ref{sec:loss}. The formal proof is also by contradiction with a sequence of counterexamples, and it gives no explicit values for $\eta$ and $k_0$ either.
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, on 22 December 2026, was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{AK} R. Ahlswede and L. H. Khachatrian, Cone dependence -- a basic combinatorial concept, \emph{Des. Codes Cryptogr.} 29 (2003), 29--40.
+\bibitem{AHS} N. Alon, H. Huang and B. Sudakov, Nonnegative $k$-sums, fractional covers, and probability of small deviations, \emph{J. Combin. Theory Ser. B} 102 (2012), 784--796.
+\bibitem{AFK} S. Alpern, R. Fokkink and K. Kikuta, On Ruckle's conjecture on accumulation games, \emph{SIAM J. Control Optim.} 48 (2010), 5073--5083.
+\bibitem{AB} H. Aydinian and V. Blinovsky, A remark on the problem of nonnegative $k$-subset sums, \emph{Probl. Inf. Transm.} 48 (2012), 347--351.
+\bibitem{BenceMuk} D.-A. Bence-Muk, The Erd\H{o}s Matching Conjecture for families with no three pairwise disjoint sets: all $n$ for sufficiently large $r$, \href{https://arxiv.org/abs/2612.18564}{arXiv:2612.18564} (2026).
+\bibitem{BM} T. Bier and N. Manickam, The first distribution invariant of the Johnson-scheme, \emph{Southeast Asian Bull. Math.} 11 (1987), 61--68.
+\bibitem{Blinovsky} V. Blinovsky, Minimal number of edges in hypergraph guaranteeing perfect fractional matching and MMS conjecture, \emph{Probl. Inf. Transm.} 50 (2014), 340--349, \href{https://arxiv.org/abs/1310.0989}{arXiv:1310.0989}.
+\bibitem{Csoka} E. Cs\'oka, Limit theory of discrete mathematics problems, \href{https://arxiv.org/abs/1505.06984}{arXiv:1505.06984} (2015).
+\bibitem{FC} L. Fan and Y. Chen, A proof of the Manickam--Mikl\'os--Singhi conjecture, \href{https://arxiv.org/abs/2611.41040}{arXiv:2611.41040} (2026).
+\bibitem{Hajek} J. H\'ajek, Limiting distributions in simple random sampling from a finite population, \emph{Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl.} 5 (1960), 361--374.
+\bibitem{HS} S. G. Hartke and D. Stolee, A linear programming approach to the Manickam--Mikl\'os--Singhi conjecture, \emph{European J. Combin.} 36 (2014), 53--70, \href{https://arxiv.org/abs/1302.3636}{arXiv:1302.3636}.
+\bibitem{IKT} E. Iarovikova, A. Kupavskii and A. Tian, Proof of the MMS conjecture, \href{https://arxiv.org/abs/2612.08455}{arXiv:2612.08455} (2026).
+\bibitem{Jandhyala} V. Jandhyala, Ruckle's accumulation game conjecture holds when $n-k\le6$, \href{https://hexagonmath.org/2612.03950v1}{hexagon:2612.03950v1} (2026).
+\bibitem{KR} K. Kikuta and W. H. Ruckle, Continuous accumulation games on discrete locations, \emph{Naval Res. Logist.} 49 (2002), 60--77.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+\bibitem{LDH} D. Leong, A. G. Dimakis and T. Ho, Distributed storage allocations, \emph{IEEE Trans. Inform. Theory} 58 (2012), 4733--4752.
+\bibitem{Liu} S. Liu, A sharp bound for weighted Bernoulli sums at their means, \href{https://arxiv.org/abs/2612.17934}{arXiv:2612.17934} (2026).
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381.
+\bibitem{MM} N. Manickam and D. Mikl\'os, On the number of non-negative partial sums of a non-negative sum, in \emph{Combinatorics (Eger, 1987)}, Colloq. Math. Soc. J\'anos Bolyai 52, North-Holland, 1988, 385--392.
+\bibitem{MS} N. Manickam and N. M. Singhi, First distribution invariants and EKR theorems, \emph{J. Combin. Theory Ser. A} 48 (1988), 91--103.
+\bibitem{MSu} A. Milojevi\'c and B. Sudakov, On the probability a weighted Bernoulli sum exceeds its mean, \href{https://arxiv.org/abs/2606.30287}{arXiv:2606.30287} (2026).
+\bibitem{MO} MathOverflow, question 490781, \emph{A formula for minimum number of $k$-element nonnegative-sum subsets of a zero-sum set}, 2025, \url{https://mathoverflow.net/questions/490781}.
+\bibitem{Pelekis} C. Pelekis, \emph{Search games on hypergraphs}, PhD thesis, TU Delft, 2014, \href{https://doi.org/10.4233/uuid:900b1f0c-5e4f-4dcb-9da4-ac31bfd7c61e}{doi:10.4233/uuid:900b1f0c-5e4f-4dcb-9da4-ac31bfd7c61e}.
+\bibitem{WL} J. Wen and B. Lv, Counting nonnegative $k$-sums: The Manickam--Mikl\'os--Singhi conjecture and beyond, \href{https://arxiv.org/abs/2612.12625}{arXiv:2612.12625} (2026).
+\end{thebibliography}
+\end{document}

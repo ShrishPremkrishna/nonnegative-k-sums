@@ -1,0 +1,132 @@
+aboveTwoTheorem : AboveTwoTheorem
+belowTwoTheorem : BelowTwoTheorem
+aboveThreeTheorem : AboveThreeTheorem
+belowThreeTheorem : BelowThreeTheorem
+aboveTwoMatchingTheorem : AboveTwoMatchingTheorem
+belowTwoMatchingTheorem : BelowTwoMatchingTheorem
+aboveThreeMatchingTheorem : AboveThreeMatchingTheorem
+belowThreeMatchingTheorem : BelowThreeMatchingTheorem
+def NonnegativeSums.nonnegSets : {n : ℕ} → (Fin n → ℝ) → ℕ → Finset (Finset (Fin n)) :=
+fun {n} x k => {S ∈ Finset.powersetCard k Finset.univ | 0 ≤ ∑ i ∈ S, x i}
+def NonnegativeSums.avoiding : {n : ℕ} → Finset (Fin n) → ℕ → Finset (Finset (Fin n)) :=
+fun {n} T k => {S ∈ Finset.powersetCard k Finset.univ | (S ∩ T).card = 0}
+def NonnegativeSums.atLeastTwo : {n : ℕ} → Finset (Fin n) → ℕ → Finset (Finset (Fin n)) :=
+fun {n} T k => {S ∈ Finset.powersetCard k Finset.univ | 2 ≤ (S ∩ T).card}
+def NonnegativeSums.containing : {n : ℕ} → Finset (Fin n) → ℕ → Finset (Finset (Fin n)) :=
+fun {n} T k => {S ∈ Finset.powersetCard k Finset.univ | T ⊆ S}
+def NonnegativeSums.HasPerfectFractionalMatching : {n : ℕ} → Finset (Finset (Fin n)) → Prop :=
+fun {n} F => ∃ w, (∀ S ∈ F, 0 ≤ w S) ∧ ∀ (i : Fin n), ∑ S ∈ F with i ∈ S, w S = 1
+def NonnegativeSums.AboveTwoTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          2 * k < n →
+            ↑n ≤ (2 + η) * ↑k →
+              (∀ (x : Fin n → ℝ),
+                  0 ≤ ∑ i, x i →
+                    (n - 2).choose k ≤ (nonnegSets x k).card ∧
+                      ((nonnegSets x k).card = (n - 2).choose k ↔ ∃ T, T.card = 2 ∧ nonnegSets x k = avoiding T k)) ∧
+                ∀ (T : Finset (Fin n)), T.card = 2 → ∃ x, 0 ≤ ∑ i, x i ∧ nonnegSets x k = avoiding T k
+def NonnegativeSums.BelowTwoTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n m : ℕ),
+        k + m = n →
+          k₀ ≤ m →
+            2 * m < n →
+              ↑n ≤ (2 + η) * ↑m →
+                (∀ (x : Fin n → ℝ),
+                    0 ≤ ∑ i, x i →
+                      (n - 2).choose (k - 2) ≤ (nonnegSets x k).card ∧
+                        ((nonnegSets x k).card = (n - 2).choose (k - 2) ↔
+                          ∃ T, T.card = 2 ∧ nonnegSets x k = containing T k)) ∧
+                  ∀ (T : Finset (Fin n)), T.card = 2 → ∃ x, 0 ≤ ∑ i, x i ∧ nonnegSets x k = containing T k
+def NonnegativeSums.AboveThreeTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          3 * k < n →
+            ↑n ≤ (3 + η) * ↑k →
+              (∀ (x : Fin n → ℝ),
+                  0 ≤ ∑ i, x i →
+                    (n - 3).choose k ≤ (nonnegSets x k).card ∧
+                      ((nonnegSets x k).card = (n - 3).choose k ↔ ∃ T, T.card = 3 ∧ nonnegSets x k = avoiding T k)) ∧
+                ∀ (T : Finset (Fin n)), T.card = 3 → ∃ x, 0 ≤ ∑ i, x i ∧ nonnegSets x k = avoiding T k
+def NonnegativeSums.BelowThreeTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          n < 3 * k →
+            (3 - η) * ↑k ≤ ↑n →
+              (∀ (x : Fin n → ℝ),
+                  0 ≤ ∑ i, x i →
+                    3 * (n - 3).choose (k - 2) + (n - 3).choose (k - 3) ≤ (nonnegSets x k).card ∧
+                      ((nonnegSets x k).card = 3 * (n - 3).choose (k - 2) + (n - 3).choose (k - 3) ↔
+                        ∃ T, T.card = 3 ∧ nonnegSets x k = atLeastTwo T k)) ∧
+                ∀ (T : Finset (Fin n)), T.card = 3 → ∃ x, 0 ≤ ∑ i, x i ∧ nonnegSets x k = atLeastTwo T k
+def NonnegativeSums.AboveTwoMatchingTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          2 * k < n →
+            ↑n ≤ (2 + η) * ↑k →
+              ∀ F ⊆ Finset.powersetCard k Finset.univ,
+                (¬HasPerfectFractionalMatching F → F.card + (n - 2).choose k ≤ n.choose k) ∧
+                  (¬HasPerfectFractionalMatching F ∧ F.card + (n - 2).choose k = n.choose k ↔
+                    ∃ T, T.card = 2 ∧ F = Finset.powersetCard k Finset.univ \ avoiding T k)
+def NonnegativeSums.BelowTwoMatchingTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n m : ℕ),
+        k + m = n →
+          k₀ ≤ m →
+            2 * m < n →
+              ↑n ≤ (2 + η) * ↑m →
+                ∀ F ⊆ Finset.powersetCard k Finset.univ,
+                  (¬HasPerfectFractionalMatching F → F.card + (n - 2).choose (k - 2) ≤ n.choose k) ∧
+                    (¬HasPerfectFractionalMatching F ∧ F.card + (n - 2).choose (k - 2) = n.choose k ↔
+                      ∃ T, T.card = 2 ∧ F = {S ∈ Finset.powersetCard k Finset.univ | (S ∩ T).card ≤ 1})
+def NonnegativeSums.AboveThreeMatchingTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          3 * k < n →
+            ↑n ≤ (3 + η) * ↑k →
+              ∀ F ⊆ Finset.powersetCard k Finset.univ,
+                (¬HasPerfectFractionalMatching F → F.card + (n - 3).choose k ≤ n.choose k) ∧
+                  (¬HasPerfectFractionalMatching F ∧ F.card + (n - 3).choose k = n.choose k ↔
+                    ∃ T, T.card = 3 ∧ F = Finset.powersetCard k Finset.univ \ avoiding T k)
+def NonnegativeSums.BelowThreeMatchingTheorem : Prop :=
+∃ η,
+  0 < η ∧
+    ∃ k₀,
+      ∀ (k n : ℕ),
+        k₀ ≤ k →
+          n < 3 * k →
+            (3 - η) * ↑k ≤ ↑n →
+              ∀ F ⊆ Finset.powersetCard k Finset.univ,
+                (¬HasPerfectFractionalMatching F →
+                    F.card + (3 * (n - 3).choose (k - 2) + (n - 3).choose (k - 3)) ≤ n.choose k) ∧
+                  (¬HasPerfectFractionalMatching F ∧
+                      F.card + (3 * (n - 3).choose (k - 2) + (n - 3).choose (k - 3)) = n.choose k ↔
+                    ∃ T, T.card = 3 ∧ F = Finset.powersetCard k Finset.univ \ atLeastTwo T k)
+'NonnegativeSums.aboveTwoTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.belowTwoTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.aboveThreeTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.belowThreeTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.aboveTwoMatchingTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.belowTwoMatchingTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.aboveThreeMatchingTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonnegativeSums.belowThreeMatchingTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
