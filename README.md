@@ -20,6 +20,8 @@ Equivalently, these are the largest k-uniform hypergraphs without a perfect frac
 The minimum at n = 2k + 1 and 2k − 1 is known for all k from work on accumulation games by Alpern, Fokkink and Kikuta (2010), see also Pelekis (2014). The limit problem behind the proof is due to Csóka ([arXiv:1505.06984](https://arxiv.org/abs/1505.06984)).
 For n ≥ 4k the conjecture was proved by Fan and Chen, by Iarovikova, Kupavskii and Tian, and by Wen and Lv. The paper gives the full account.
 
+Not named in the paper: for k ≤ 6 and every n ≥ k + 2, the minimum also follows, on our reading, from a [preprint of Vamshi Jandhyala](https://doi.org/10.5281/zenodo.25462262) (December 18, 2026), who proves the Kikuta–Ruckle conjecture on accumulation games when the searcher removes at most six places. The proof uses computer certificates; we have not checked it. The results here are for large k.
+
 **What is open.** How far the windows next to 2k and 3k extend: the proof gives no explicit size. The point near 3.1479 k. The minimum next to 5k/2.
 
 **What is formal.** Lean proves the following. The statements are in [Statement.lean](lean/NonnegativeSums/Statement.lean) and [PairMatchingStatement.lean](lean/NonnegativeSums/PairMatchingStatement.lean), without proofs.
