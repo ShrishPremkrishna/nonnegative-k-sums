@@ -14,7 +14,7 @@ For large k and n next to 2k or 3k the paper finds the exact minimum and all cas
 | slightly larger than 3k | C(n − 3, k) | all that avoid a triple |
 | slightly smaller than 3k | 3 C(n − 3, k − 2) + C(n − 3, k − 3) | all with at least two elements of a triple |
 
-Equivalently, these are the largest k-uniform hypergraphs without a perfect fractional matching, and cases of a conjecture of Ahlswede and Khachatrian (2003).
+Equivalently, these are the largest k-uniform hypergraphs without a perfect fractional matching, and cases of a conjecture of Ahlswede and Khachatrian (2003). A later paper, [ahlswede-khachatrian-large-k](https://github.com/ShrishPremkrishna/ahlswede-khachatrian-large-k), treats all n > k for large k.
 
 **What was known.** The values were expected. Hartke and Stolee ([arXiv:1302.3636](https://arxiv.org/abs/1302.3636)) found the triple by computer for k ≤ 7 and conjectured where it stops being optimal, near n = 3.1479 k.
 The minimum at n = 2k + 1 and 2k − 1 is known for all k from work on accumulation games by Alpern, Fokkink and Kikuta (2010), see also Pelekis (2014). The limit problem behind the proof is due to Csóka ([arXiv:1505.06984](https://arxiv.org/abs/1505.06984)).
