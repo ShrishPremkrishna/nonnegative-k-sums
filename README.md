@@ -22,7 +22,7 @@ For n ≥ 4k the conjecture was proved by Fan and Chen, by Iarovikova, Kupavskii
 
 Not named in the paper: for k ≤ 6 and every n ≥ k + 2, the minimum also follows, on our reading, from a [preprint of Vamshi Jandhyala](https://doi.org/10.5281/zenodo.25462262) (December 18, 2026), who proves the Kikuta–Ruckle conjecture on accumulation games when the searcher removes at most six places. The proof uses computer certificates; we have not checked it. The results here are for large k.
 
-**What is open.** How far the windows next to 2k and 3k extend: the proof gives no explicit size. The point near 3.1479 k. The minimum next to 5k/2.
+**What is open.** How far the windows next to 2k and 3k extend: the proof gives no explicit size. The minimum next to 5k/2. The point near 3.1479 k was open when this paper was written; for large k it is settled, together with the minimum for all 3k < n < 4k, in [nonnegative-k-sums-threshold](https://github.com/ShrishPremkrishna/nonnegative-k-sums-threshold) (December 24, 2026).
 
 **What is formal.** Lean proves the following. The statements are in [Statement.lean](lean/NonnegativeSums/Statement.lean) and [PairMatchingStatement.lean](lean/NonnegativeSums/PairMatchingStatement.lean), without proofs.
 
